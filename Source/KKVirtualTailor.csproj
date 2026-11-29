@@ -1,0 +1,78 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="..\Local.Build.props" Condition="Exists('..\Local.Build.props')" />
+
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <ProjectGuid>{0C705D72-2F9A-46B1-B9B9-BAF294CA1F4D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>KKVirtualTailor</RootNamespace>
+    <AssemblyName>KKVirtualTailor</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <LangVersion>5</LangVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <CodePage>65001</CodePage>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <GameManagedPath>$(KoikatsuRoot)\CharaStudio_Data\Managed</GameManagedPath>
+    <BepInExCorePath>$(KoikatsuRoot)\BepInEx\core</BepInExCorePath>
+    <FrameworkPathOverride Condition="'$(KoikatsuRoot)' != ''">$(GameManagedPath)</FrameworkPathOverride>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Use the game's CLR 2.0-era assemblies, not the host's .NET 4.x runtime. -->
+    <Reference Include="mscorlib">
+      <HintPath>$(GameManagedPath)\mscorlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>$(GameManagedPath)\System.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>$(GameManagedPath)\System.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedPath)\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCorePath)\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCorePath)\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="KKVirtualTailor.cs" />
+  </ItemGroup>
+
+  <Target Name="ValidateGameReferences" BeforeTargets="PrepareForBuild;ResolveAssemblyReferences" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(KoikatsuRoot)' == ''" Text="Set KoikatsuRoot in Local.Build.props or as an MSBuild property. See README.md." />
+    <Error Condition="!Exists('$(KoikatsuRoot)\CharaStudio.exe')" Text="KoikatsuRoot does not point to an original Koikatsu installation containing CharaStudio.exe." />
+    <Error Condition="!Exists('%(Reference.HintPath)')" Text="Missing local reference: %(Reference.HintPath). Check your game installation and BepInEx core." />
+  </Target>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

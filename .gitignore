@@ -1,0 +1,16 @@
+# Local machine settings and private logs
+Local.Build.props
+game_path.txt
+*.log
+
+# IDE state and compiled output
+.vs/
+.idea/
+*.user
+*.suo
+[Bb]in/
+[Oo]bj/
+[Bb]uild/
+*.dll
+*.dll.bak
+*.pdb

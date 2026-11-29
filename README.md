@@ -77,6 +77,27 @@ The EU bra size estimate uses the rounded underbust band and the difference betw
 
 Before sharing diagnostic logs, screenshots or reports, review them for private paths and character names.
 
+## Developer setup (Visual Studio / MSBuild)
+
+The solution `KKVirtualTailor.slnx` contains `Source/KKVirtualTailor.csproj`, which compiles the same source file as `BUILD_INSTALL.cmd`. Use Visual Studio 2022 17.14 or newer (or another IDE with SLNX support), with C# / .NET Framework development tools. The project targets the legacy .NET Framework 3.5 profile used by original Koikatsu; the necessary targeting tools may need to be installed separately.
+
+1. Copy `Local.Build.props.example` to `Local.Build.props` in the repository root.
+2. Edit `KoikatsuRoot` to point to your own Koikatsu folder containing `CharaStudio.exe`. XML-escape special characters if needed (e.g. `&amp;`). Alternatively, pass `/p:KoikatsuRoot="C:\Games\Koikatsu"` to MSBuild or set the `KoikatsuRoot` environment variable before launching the IDE.
+3. Open `KKVirtualTailor.slnx`, choose **Release**, and build the project. Its output path is `Source/bin/Release/KKVirtualTailor.dll`.
+4. Copy only the plugin DLL to the game plugin folder while Studio is closed, or use the existing `BUILD_INSTALL.cmd` for the established build-and-install workflow. The IDE build does not install automatically.
+
+From a Visual Studio Developer Command Prompt, the project can also be built with:
+
+```bat
+msbuild Source\KKVirtualTailor.csproj /t:Build /p:Configuration=Release
+```
+
+References resolve to the original game's Managed folder and BepInEx core. No game assemblies are included or copied into the output by the project. KKAPI is used at runtime via reflection (`Selected`); it is not a compile-time reference. Other reflection is used for member discovery and Harmony input patches. This formatting revision deliberately retains those behaviors for review; it does not port to KKS or replace reflection with typed KKAPI calls.
+
+The formatting revision changes whitespace only in the C# source. It was checked by comparing the original and revised non-whitespace lexical tokens, including strings and comments. The Visual Studio/MSBuild build and the reformatted version still need a Windows compilation and in-game check; the existing batch build remains unchanged.
+
+Do not commit `Local.Build.props`, generated binaries, private logs, or local game paths. The `.gitignore` covers these files. Publish compiled plugin binaries separately through GitHub Releases.
+
 ## Source and redistribution
 
 `Source/KKVirtualTailor.cs` contains the complete plugin source. `BUILD_INSTALL.cmd` is both the build script and installer. The archive is a source release, not a precompiled binary release. To build without installing, use the compiler command in the script and omit the installation steps.
