@@ -1,0 +1,30 @@
+name: Build KKS Virtual Tailor (experimental)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore, build and package KKS
+        working-directory: KKS
+        shell: cmd
+        run: BUILD.cmd
+      - name: Upload compiled plugin archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: KKS-VirtualTailor-1.0.0-experimental
+          path: KKS/dist/KKS_VirtualTailor_v1.0.0_EXPERIMENTAL.zip
+          if-no-files-found: error
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: KKS-build-log
+          path: KKS/build.log
+          if-no-files-found: ignore

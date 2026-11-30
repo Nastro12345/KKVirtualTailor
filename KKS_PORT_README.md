@@ -1,0 +1,3 @@
+# Adding the experimental Sunshine port to the existing repository
+
+Copy the `KKS` directory and `.github/workflows/build-kks.yml` into the existing repository root. Do not remove or overwrite the original KK source/project/installer. Commit and push the new files. On GitHub, open Actions → Build KKS Virtual Tailor (experimental) → Run workflow (main). If successful, download the build artifact and extract its inner release ZIP. Do not publish an untested build as supported; use a pre-release and ask a Sunshine user to test. No automatic release publication is configured. Alternatively run `KKS/BUILD.cmd` on a Windows machine with .NET 8 SDK; no game installation is required for compilation via the public reference packages. See KKS/README.md.
